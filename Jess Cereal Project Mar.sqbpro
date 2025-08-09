@@ -1,0 +1,284 @@
+<?xml version="1.0" encoding="UTF-8"?><sqlb_project><db path="C:/Users/jessi/OneDrive/Documents/Jess SQL Project/Jess Cereal Project Test.db" readonly="0" foreign_keys="1" case_sensitive_like="0" temp_store="0" wal_autocheckpoint="1000" synchronous="2"/><attached/><window><main_tabs open="structure browser query pragmas" current="2"/></window><tab_structure><column_width id="0" width="300"/><column_width id="1" width="0"/><column_width id="2" width="150"/><column_width id="3" width="3406"/><column_width id="4" width="0"/><expanded_item id="0" parent="1"/><expanded_item id="1" parent="1"/><expanded_item id="2" parent="1"/><expanded_item id="3" parent="1"/></tab_structure><tab_browse><current_table name="4,18:mainCopyOfcerealprices"/><default_encoding codec=""/><browse_table_settings><table schema="main" name="Album" show_row_id="0" encoding="" plot_x_axis="" unlock_view_pk="_rowid_"><sort/><column_widths><column index="1" value="100"/><column index="2" value="300"/><column index="3" value="90"/></column_widths><filter_values/><conditional_formats/><row_id_formats/><display_formats/><hidden_columns/><plot_y_axes/><global_filter/></table><table schema="main" name="CopyOfcerealprices" show_row_id="0" encoding="" plot_x_axis="" unlock_view_pk="_rowid_"><sort/><column_widths><column index="1" value="300"/><column index="2" value="73"/></column_widths><filter_values/><conditional_formats/><row_id_formats/><display_formats/><hidden_columns/><plot_y_axes/><global_filter/></table><table schema="main" name="Invoice" show_row_id="0" encoding="" plot_x_axis="" unlock_view_pk="_rowid_"><sort/><column_widths><column index="1" value="111"/><column index="2" value="131"/><column index="3" value="195"/><column index="4" value="300"/><column index="5" value="199"/><column index="6" value="129"/><column index="7" value="156"/><column index="8" value="187"/><column index="9" value="79"/></column_widths><filter_values/><conditional_formats/><row_id_formats/><display_formats/><hidden_columns/><plot_y_axes/><global_filter/></table><table schema="main" name="cereal" show_row_id="0" encoding="" plot_x_axis="" unlock_view_pk="_rowid_"><sort/><column_widths><column index="1" value="230"/><column index="2" value="61"/><column index="3" value="61"/><column index="4" value="62"/><column index="5" value="61"/><column index="6" value="61"/><column index="7" value="61"/><column index="8" value="61"/><column index="9" value="61"/><column index="10" value="61"/><column index="11" value="61"/><column index="12" value="66"/><column index="13" value="61"/><column index="14" value="61"/><column index="15" value="61"/><column index="16" value="67"/></column_widths><filter_values/><conditional_formats/><row_id_formats/><display_formats/><hidden_columns/><plot_y_axes/><global_filter/></table><table schema="main" name="cerealdates" show_row_id="0" encoding="" plot_x_axis="" unlock_view_pk="_rowid_"><sort/><column_widths><column index="1" value="230"/><column index="2" value="44"/><column index="3" value="44"/><column index="4" value="62"/><column index="5" value="59"/><column index="6" value="44"/><column index="7" value="57"/><column index="8" value="44"/><column index="9" value="49"/><column index="10" value="56"/><column index="11" value="56"/><column index="12" value="66"/><column index="13" value="44"/><column index="14" value="56"/><column index="15" value="44"/><column index="16" value="67"/><column index="17" value="81"/><column index="18" value="73"/><column index="19" value="110"/><column index="20" value="73"/><column index="21" value="73"/></column_widths><filter_values/><conditional_formats/><row_id_formats/><display_formats/><hidden_columns/><plot_y_axes/><global_filter/></table><table schema="main" name="cerealprices" show_row_id="0" encoding="" plot_x_axis="" unlock_view_pk="_rowid_"><sort/><column_widths><column index="1" value="230"/><column index="2" value="51"/></column_widths><filter_values/><conditional_formats/><row_id_formats/><display_formats/><hidden_columns/><plot_y_axes/><global_filter/></table></browse_table_settings></tab_browse><tab_sql><sql name="Select, From and Order By">/**CREATED BY: Jessica Ng
+CREATE DATE: 03/18/2024
+DESCRIPTION: We can gain some insights into our diet and health by analyzing a dataset of 80 cereal types from seven manufacturers containing the data about the content in nutrient groups
+(like fat or proteins) and elements (like potassium)
+
+What questions can we answer:
+
+What is the average content of each nutrient and element per manufacturer?
+What is the number of calories per ounce for each product?
+What is the average rating per manufacturer? Is it somehow connected to average nutrient content?
+Which manufacturer possesses the best shelf location?
+What is the nutritional value of each cereal according to protein, fat, and carbohydrate data.**/
+
+SELECT
+ name, rating
+FROM 
+ cereal
+Order BY rating</sql><sql name="Renaming">/**CREATED BY: Jessica Ng
+CREATE DATE: 03/18/2024
+DESCRIPTION: Renaming
+.**/
+
+SELECT
+	name AS [Cereal Name], 
+	mfr AS 'Manufactuer',
+	type AS TYPE,
+	calories AS [Calories per Serving],
+	protein AS 'Protein in g',
+	fat AS [Fat in g],
+	sodium AS[Sodium in mg],
+	fiber AS [Fiber in g],
+	carbo AS [Carbohydrates in g],
+	sugars AS [Sugar in g],
+	potass AS [Potassium in mg],
+	vitamins AS[Vitamin Content],
+	shelf AS[Shelf Placement],
+	cups AS[Cups in One Serving],
+	rating AS [Cereal Rating]
+--For best practice
+--AS = Customer First Name ~ renamed --&gt; Alaiases
+FROM
+ cereal
+</sql><sql name="Order By">/**CREATED BY: Jessica Ng
+CREATE DATE: 03/18/2024
+DESCRIPTION: Order by
+**/
+
+SELECT
+	name,prices
+--For best practice
+--AS = Customer First Name ~ renamed --&gt; Alaiases
+FROM
+ cerealprices
+ORDER BY
+	prices
+</sql><sql name="Like">/**CREATED BY: Jessica Ng
+CREATE DATE: 03/18/2024
+DESCRIPTION: Like
+**/
+
+SELECT
+ name,
+ prices
+FROM
+  cerealprices
+WHERE
+ prices LIKE '$3.79'
+ORDER BY
+ name</sql><sql name="Dates">/**CREATED BY: Jessica Ng
+CREATE DATE: 03/18/2024
+DESCRIPTION: Dates
+**/
+
+SELECT
+ name,
+ date
+FROM 
+ cerealdates
+WHERE 
+ DATE(date) = '2025-11-01'
+Order BY 
+ name</sql><sql name="Filter and Analyze Data">/**CREATED BY: Jessica Ng
+CREATE DATE: 03/18/2024
+DESCRIPTION: Filter + ANALYZE
+**/
+
+SELECT
+  name,
+  tgt
+FROM
+ cerealdates
+WHERE
+ tgt = '2026-12-24 3:00'
+-- DATE(date) &gt; '2010-05-22' AND rating &lt; 50.00
+-- name LIKE 'N%' OR name LIKE 'G%'
+-- rating &gt; 50 AND (name LIKE 'N%' OR name LIKE 'G%')
+ORDER BY
+ rating</sql><sql name="if then logic with case">/**CREATED BY: Jessica Ng
+CREATE DATE: 03/18/2024
+DESCRIPTION: if then logic
+
+**/
+
+SELECT
+ name,
+ sugars,
+ rating,
+ CASE --Indicate when condition is met
+ WHEN sugars &lt; 7 THEN 'low sugar'
+ WHEN sugars BETWEEN 8 AND 9 THEN 'somewhat low sugar'
+ WHEN sugars BETWEEN 10 AND 11 THEN 'moderate sugar '
+ WHEN sugars BETWEEN 12 AND 13 THEN 'somewhat high sugar'
+ ELSE 'high sugar'
+ END AS 'sugar level' --End of case statement
+ -- bucket each category under what is being specified 
+FROM
+ cereal
+ORDER BY
+ name</sql><sql name="simplifying joins">/**CREATED BY: Jessica Ng
+CREATE DATE: 03/18/2024
+DESCRIPTION: simplifying joins
+
+**/
+
+SELECT
+ name,
+ sugars,
+ rating,
+ CASE --Indicate when condition is met
+ WHEN sugars &lt; 7 THEN 'low sugar'
+ WHEN sugars BETWEEN 8 AND 9 THEN 'somewhat low sugar'
+ WHEN sugars BETWEEN 10 AND 11 THEN 'moderate sugar '
+ WHEN sugars BETWEEN 12 AND 13 THEN 'somewhat high sugar'
+ ELSE 'high sugar'
+ END AS 'sugar level' --End of case statement
+ -- bucket each category under what is being specified 
+FROM
+ cereal
+ORDER BY
+ name</sql><sql name="join syntax">/**CREATED BY: Jessica Ng
+CREATE DATE: 03/18/2024
+DESCRIPTION: JOINS
+
+What questions can we answer:
+
+What is the average content of each nutrient and element per manufacturer?
+What is the number of calories per ounce for each product?
+What is the average rating per manufacturer? Is it somehow connected to average nutrient content?
+Which manufacturer possesses the best shelf location?
+What is the nutritional value of each cereal according to protein, fat, and carbohydrate data.**/
+
+SELECT
+cereal.*, prices -- * = select all from table, prices from cerealprices
+FROM
+ cereal  
+INNER JOIN
+ cerealprices  
+ON
+ cereal.name = cerealprices.name
+ORDER BY cerealprices.prices
+</sql><sql name="Date Functions">/**CREATED BY: Jessica Ng
+CREATE DATE: 03/18/2024
+DESCRIPTION: Date f(x)s
+What questions can we answer:
+
+What is the average content of each nutrient and element per manufacturer?
+What is the number of calories per ounce for each product?
+What is the average rating per manufacturer? Is it somehow connected to average nutrient content?
+Which manufacturer possesses the best shelf location?
+What is the nutritional value of each cereal according to protein, fat, and carbohydrate data.**/
+
+SELECT 
+ name,
+ date,
+ strftime('%Y-%d',date) AS [expiry date]
+FROM
+ cerealdates</sql><sql name="Aggregate f(x)">/**CREATED BY: Jessica Ng
+CREATE DATE: 03/18/2024
+DESCRIPTION: Aggregate f(x)s
+**/
+
+SELECT
+	SUM(sugars) AS [Sum Sugars],
+    round(AVG(sugars),2) AS [Average Sugars],
+	MAX(sugars) AS [Maximum Sugar],
+	MIN(sugars) AS [Minimum Sugar]
+FROM
+	cereal</sql><sql name="Filtering with group condition">/*
+CREATED BY: Jessica Ng
+CREATE DATE: MM/DD/YYYY
+DESCRIPTION: Grouping by more than one field at at time| What are the average invoice totals by billing country and city?
+-- Purpose of join: assess field in multiple tables, identified primary keys, identified similar foreign keys, used ON keyword to link tables together
+-- Discrepanices between tables are handed with different types of joins
+-- Left joins allow us to see discrepancies in data
+-- Different RDMS may have different rules applying to right join
+*/
+
+SELECT
+	name,
+	rating,
+	round ((rating),2)
+FROM
+	cereal
+WHERE
+  name LIKE 'C%'
+ GROUP BY
+  rating
+ ORDER BY
+ rating</sql><sql name="Select Clause Subequery">/**CREATED BY: Jessica Ng
+CREATE DATE: 03/18/2024
+DESCRIPTION: JOINS
+**/
+
+ SELECT
+ name,
+ protein,
+ rating
+FROM
+ cereal
+WHERE
+ protein &lt; 4
+ORDER BY
+  name DESC
+   
+  </sql><sql name="Aggregated/non-aggregated subqueries">--Description: Subqueries without aggregate functions
+
+SELECT
+ name,
+ calories,
+ sugars
+FROM 
+ cereal
+WHERE
+ calories &gt;
+(SELECT 
+ calories
+FROM
+ cereal
+WHERE
+calories = 110)</sql><sql name="IN and DISTINCT clause subquery">/*
+Created By: Jessica Ng
+Create Date: 04/03/2024
+Description: Returning multiple values from a subquery
+*/
+
+SELECT
+ name,
+ calories,
+ sugars
+FROM 
+ cereal
+WHERE
+ calories 
+NOT IN
+(SELECT 
+ calories
+FROM
+ cereal
+WHERE
+calories = 110)</sql><sql name="Insert and Update Values">
+---Description: DML Inserting Data 
+
+INSERT INTO
+ name
+VALUES('New cereal name')
+
+/*
+Description: DML| Updating Data 
+---
+UPDATE 
+Artist
+SET Name ='Damien Marley' 
+WHERE 
+ ArtistId = 276
+*/
+
+
+/*Description: DML| Deleting Data 
+---
+DELETE FROM
+ Artist
+WHERE
+  ArtistId = 276
+*/</sql><current_tab id="15"/></tab_sql></sqlb_project>
